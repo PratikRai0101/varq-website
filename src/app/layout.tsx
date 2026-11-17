@@ -15,8 +15,13 @@ const playfair = Playfair_Display({
   weight: ["400", "500", "600", "700"],
 });
 
+// varq.app does not resolve yet; social crawlers need an absolute URL that
+// actually serves the share image. Set NEXT_PUBLIC_SITE_URL once a custom
+// domain is live.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://varq.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://varq.app"),
+  metadataBase: new URL(siteUrl),
   title: "Varq — A native e-reader for macOS",
   description:
     "The Apple Books polish Calibre never had. A native, open-source e-reader for macOS. Built in Swift/SwiftUI. Reads EPUB, PDF, and CBZ.",
@@ -36,7 +41,7 @@ export const metadata: Metadata = {
     title: "Varq — A native e-reader for macOS",
     description:
       "The Apple Books polish Calibre never had. Native, open-source, and beautifully warm.",
-    url: "https://varq.app",
+    url: siteUrl,
     siteName: "Varq",
     locale: "en_US",
     type: "website",
@@ -45,7 +50,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Varq — A native e-reader for macOS",
+        alt: "Varq — a native, open-source e-reader for macOS",
       },
     ],
   },
@@ -61,7 +66,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://varq.app",
+    canonical: siteUrl,
   },
 };
 
