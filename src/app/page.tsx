@@ -202,12 +202,13 @@ function Hero() {
   );
 }
 
-/** The .dmg is older than the screenshots. Remove this with the next release. */
+/** Varq isn't notarized yet, so macOS stops the first launch. */
 function ReleaseNote({ className = "" }: { className?: string }) {
   return (
     <p className={`max-w-md text-sm leading-relaxed text-varq-ink/80 ${className}`}>
-      The download is version 1.0, with the earlier look. The app shown here
-      comes with the next release, and its source is already on GitHub.
+      Version 1.1, for Apple silicon and Intel Macs. The first time you open it,
+      macOS will stop it, because Apple hasn’t checked it yet. Go to System
+      Settings › Privacy &amp; Security and click Open Anyway.
     </p>
   );
 }
