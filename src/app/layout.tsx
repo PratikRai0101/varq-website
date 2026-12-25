@@ -22,12 +22,14 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://varq.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Varq — A native e-reader for macOS",
+  title: "Varq — A native e-reader for Mac and iPad",
   description:
-    "The Apple Books polish Calibre never had. A native, open-source e-reader for macOS. Built in Swift/SwiftUI. Reads EPUB, PDF, and CBZ.",
+    "The Apple Books polish Calibre never had. A native, open-source e-reader for Mac and iPad. Reads EPUB, PDF, and CBZ, with pages that turn like paper.",
   keywords: [
     "e-reader",
     "macOS",
+    "iPad",
+    "e-ink",
     "EPUB",
     "PDF",
     "CBZ",
@@ -38,9 +40,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Pratik Rai", url: "https://github.com/PratikRai0101" }],
   openGraph: {
-    title: "Varq — A native e-reader for macOS",
+    title: "Varq — A native e-reader for Mac and iPad",
     description:
-      "The Apple Books polish Calibre never had. Native, open-source, and beautifully warm.",
+      "The Apple Books polish Calibre never had. Native and open source, with pages that turn like paper.",
     url: siteUrl,
     siteName: "Varq",
     locale: "en_US",
@@ -50,15 +52,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Varq — a native, open-source e-reader for macOS",
+        alt: "Varq, a native, open-source e-reader for Mac and iPad, showing its library",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Varq — A native e-reader for macOS",
+    title: "Varq — A native e-reader for Mac and iPad",
     description:
-      "The Apple Books polish Calibre never had. Native, open-source, and beautifully warm.",
+      "The Apple Books polish Calibre never had. Native and open source, with pages that turn like paper.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -80,7 +82,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-aspen-dark">
+      <body className="min-h-full flex flex-col bg-varq-paper text-varq-ink">
         {children}
       </body>
     </html>

@@ -2,31 +2,22 @@
 @import "lenis/dist/lenis.css";
 
 @theme inline {
-  --color-varq-indigo: #241F3D;
-  --color-varq-indigo-light: #3A3160;
-  --color-varq-black: #000000;
-  --color-varq-black-surface: #121212;
-  --color-varq-parchment: #F5EFE3;
-  --color-varq-parchment-deep: #EDE4D0;
-  --color-varq-sepia: #F0E6D2;
-  --color-varq-saffron: #E6AA5A;
-  --color-varq-terracotta: #B5502A;
-  --color-varq-maroon: #7A2E1D;
-  --color-varq-ink-light: #2E2717;
-  --color-varq-ink-dark: #EDE4D0;
-
-  /* Aspen-style additions */
-  --color-aspen-white: #FFFFFF;
-  --color-aspen-gray: #E8E8E8;
-  --color-aspen-dark: #1A1A1A;
-  --color-aspen-border: #2E2717;
-  --color-aspen-mint: #A8E6CF;
+  /* The app's own colors, from Varq's docs/design-system.md */
+  --color-varq-sky: #DCE6F1;
+  --color-varq-cream: #F4EFE4;
+  --color-varq-paper: #FBF8F1;
+  --color-varq-ink: #1C2348;
+  --color-varq-blue-hour: #2F3F7E;
+  --color-varq-night: #24316A;
+  --color-varq-sun: #F2B544;
+  --color-varq-eink: #E6E6E6;
+  --color-varq-eink-ink: #1A1A1A;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
 
-  --color-background: var(--color-aspen-white);
-  --color-foreground: var(--color-aspen-dark);
+  --color-background: var(--color-varq-paper);
+  --color-foreground: var(--color-varq-ink);
 }
 
 @layer base {
@@ -39,8 +30,8 @@
     scroll-behavior: auto;
   }
   body {
-    background-color: var(--color-aspen-white);
-    color: var(--color-aspen-dark);
+    background-color: var(--color-varq-paper);
+    color: var(--color-varq-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -53,9 +44,6 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
-  }
-  .border-grid {
-    border-color: var(--color-aspen-border);
   }
 }
 

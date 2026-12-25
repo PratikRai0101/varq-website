@@ -3,9 +3,9 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 // Social share card served at /og-image.png (referenced by og:image and
-// twitter:image in layout.tsx). Mirrors the landing hero: white wordmark panel
-// with halftone on the left, parchment screenshot panel with the dark tagline
-// strip and saffron footer on the right.
+// twitter:image in layout.tsx). Mirrors the landing hero: wordmark panel with
+// halftone on the left, sky screenshot panel with the ink tagline strip and
+// cream footer on the right.
 //
 // The site uses `output: "export"`, so this renders once at build time into a
 // real `.png` file that any static host serves as image/png.
@@ -14,11 +14,11 @@ export const dynamic = "force-static";
 const size = { width: 1200, height: 630 };
 
 const colors = {
-  white: "#FFFFFF",
-  dark: "#1A1A1A",
-  border: "#2E2717",
-  parchment: "#F5EFE3",
-  saffron: "#E6AA5A",
+  paper: "#FBF8F1",
+  ink: "#1C2348",
+  sky: "#DCE6F1",
+  cream: "#F4EFE4",
+  sun: "#F2B544",
 };
 
 const asset = (name: string) => readFile(join(process.cwd(), "assets/og", name));
@@ -28,15 +28,15 @@ export async function GET() {
     asset("Inter-500.ttf"),
     asset("Inter-700.ttf"),
     asset("Inter-800.ttf"),
-    asset("reading-assistant.jpg"),
-    asset("compass-mark.svg"),
+    asset("library-mac.png"),
+    asset("varq-icon.png"),
   ]);
 
-  const screenshotSrc = `data:image/jpeg;base64,${screenshot.toString("base64")}`;
-  const markSrc = `data:image/svg+xml;base64,${mark.toString("base64")}`;
+  const screenshotSrc = `data:image/png;base64,${screenshot.toString("base64")}`;
+  const markSrc = `data:image/png;base64,${mark.toString("base64")}`;
   // Same dot grid as the site's HalftonePattern component.
   const halftone = (opacity: number) => {
-    const dot = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><circle cx="5" cy="5" r="1.3" fill="rgba(46,39,23,${opacity})"/></svg>`;
+    const dot = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><circle cx="5" cy="5" r="1.3" fill="rgba(28,35,72,${opacity})"/></svg>`;
     return {
       backgroundImage: `url("data:image/svg+xml;base64,${Buffer.from(dot).toString("base64")}")`,
       backgroundRepeat: "repeat",
@@ -51,10 +51,10 @@ export async function GET() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: colors.white,
+          background: colors.paper,
           fontFamily: "Inter",
-          color: colors.dark,
-          border: `2px solid ${colors.border}`,
+          color: colors.ink,
+          border: `2px solid ${colors.ink}`,
         }}
       >
         {/* Left: wordmark */}
@@ -63,7 +63,7 @@ export async function GET() {
             width: 520,
             display: "flex",
             flexDirection: "column",
-            borderRight: `2px solid ${colors.border}`,
+            borderRight: `2px solid ${colors.ink}`,
           }}
         >
           <div
@@ -75,17 +75,17 @@ export async function GET() {
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={markSrc} width={44} height={44} alt="" />
+            <img src={markSrc} width={64} height={64} alt="" />
             <div
               style={{
                 fontSize: 17,
                 fontWeight: 500,
                 letterSpacing: 3,
                 textTransform: "uppercase",
-                color: "rgba(26,26,26,0.62)",
+                color: "rgba(28,35,72,0.75)",
               }}
             >
-              Native e-reader for macOS
+              For Mac and iPad
             </div>
           </div>
           <div
@@ -112,7 +112,7 @@ export async function GET() {
               height: 178,
               display: "flex",
               alignItems: "flex-end",
-              borderTop: `2px solid ${colors.border}`,
+              borderTop: `2px solid ${colors.ink}`,
               padding: "0 44px 30px",
               ...halftone(0.9),
             }}
@@ -120,11 +120,11 @@ export async function GET() {
             <div
               style={{
                 display: "flex",
-                background: colors.white,
+                background: colors.paper,
                 padding: "8px 14px",
                 fontSize: 20,
                 fontWeight: 500,
-                color: colors.dark,
+                color: colors.ink,
               }}
             >
               Free & open source · MIT licensed
@@ -140,7 +140,7 @@ export async function GET() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: colors.parchment,
+              background: colors.sky,
               ...halftone(0.08),
             }}
           >
@@ -148,11 +148,11 @@ export async function GET() {
             <img
               src={screenshotSrc}
               width={520}
-              height={338}
+              height={349}
               alt=""
               style={{
                 borderRadius: 10,
-                boxShadow: "0 24px 48px rgba(46,39,23,0.35)",
+                boxShadow: "0 24px 48px rgba(28,35,72,0.35)",
               }}
             />
           </div>
@@ -160,8 +160,8 @@ export async function GET() {
             style={{
               display: "flex",
               flexWrap: "wrap",
-              borderTop: `2px solid ${colors.border}`,
-              background: colors.dark,
+              borderTop: `2px solid ${colors.ink}`,
+              background: colors.ink,
               color: "rgba(255,255,255,0.92)",
               padding: "24px 36px",
               fontSize: 30,
@@ -171,7 +171,7 @@ export async function GET() {
             }}
           >
             <span>The Apple Books polish&nbsp;</span>
-            <span style={{ color: colors.saffron }}>Calibre</span>
+            <span style={{ color: colors.sun }}>Calibre</span>
             <span>&nbsp;never had.</span>
           </div>
           <div
@@ -179,19 +179,19 @@ export async function GET() {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              borderTop: `2px solid ${colors.border}`,
-              background: colors.saffron,
+              borderTop: `2px solid ${colors.ink}`,
+              background: colors.cream,
               padding: "16px 36px",
               fontSize: 18,
               fontWeight: 700,
               letterSpacing: 2.5,
               textTransform: "uppercase",
-              color: colors.dark,
+              color: colors.ink,
             }}
           >
             <span>EPUB · PDF · CBZ</span>
             <span style={{ textTransform: "none", letterSpacing: 0.5 }}>
-              macOS 15+
+              macOS 15+ · iPadOS 18+
             </span>
           </div>
         </div>

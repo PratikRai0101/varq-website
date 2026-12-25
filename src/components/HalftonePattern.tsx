@@ -10,7 +10,7 @@ interface HalftoneProps {
 }
 
 export function HalftonePattern({
-  color = "#2E2717",
+  color = "#1C2348",
   dotSize = 1.5,
   spacing = 6,
   className = "",
